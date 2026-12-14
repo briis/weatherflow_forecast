@@ -160,9 +160,7 @@ def async_migrate_legacy_forecast_identifier(
     corrected = (DOMAIN, f"{config_entry.data[CONF_STATION_ID]}_forecast")
 
     device_reg = dr.async_get(hass)
-    for device in dr.async_entries_for_config_entry(
-        device_reg, config_entry.entry_id
-    ):
+    for device in dr.async_entries_for_config_entry(device_reg, config_entry.entry_id):
         if malformed not in device.identifiers:
             continue
         new_identifiers = (set(device.identifiers) - {malformed}) | {corrected}
