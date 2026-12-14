@@ -3,6 +3,12 @@
 All notable changes to this project are documented here. Format loosely
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 
+## [1.1.3] - 2026-12-14
+
+### Changes
+
+- Fixed the Forecast (weather) device being created with a malformed one-element device identifier `(weatherflow_forecast,)` instead of a `(domain, id)` pair. This made other integrations that read the device registry fail, e.g. Spook 6.0.0 would not start. The device now uses `(weatherflow_forecast, "<station_id>_forecast")`, and existing devices are migrated in place on startup, so device ID, area, entities and history are kept. Station ID reconfiguration now also migrates this identifier. Fixes #402.
+
 ## [1.1.2] - 2026-11-05
 
 ### Changes
