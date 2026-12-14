@@ -8,6 +8,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 ### Changes
 
 - Fixed the Forecast (weather) device being created with a malformed one-element device identifier `(weatherflow_forecast,)` instead of a `(domain, id)` pair. This made other integrations that read the device registry fail, e.g. Spook 6.0.0 would not start. The device now uses `(weatherflow_forecast, "<station_id>_forecast")`, and existing devices are migrated in place on startup, so device ID, area, entities and history are kept. Station ID reconfiguration now also migrates this identifier. Fixes #402.
+- Note: users with several WeatherFlow entries on older Home Assistant versions may have had one shared Forecast device. It is migrated to the first entry; the other entries get a new Forecast device, and the old device may linger as an empty leftover. It is safe to delete it manually under Settings > Devices & services.
 
 ## [1.1.2] - 2026-11-05
 
