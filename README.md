@@ -171,6 +171,21 @@ All entities are prefixed with `[STATION NAME]_sensors_`
 | Wind Lull | Lowest wind for the last minute | No |
 | Wind Speed | Average wind speed for the last minute | No |
 
+### Year Statistics Sensors
+When sensors are enabled, a set of year-to-date sensors is added, calculated from the daily station statistics that WeatherFlow keeps for the station (the same data as the Tempest app's "Year in Review"). They cover the current calendar year, are refreshed once an hour, and start over on January 1. The `year` attribute shows which year the values belong to.
+
+| Sensor Name | Description | Attributes |
+| --- | --- | --- |
+| Year Observations | Number of observations the station has sent this year | `observation_days`, `first_day`, `last_day` |
+| Year Temperature High | Highest temperature this year | `date` |
+| Year Temperature Low | Lowest temperature this year | `date` |
+| Year Biggest Temperature Swing | Biggest difference between the high and the low on the same day | `date` |
+| Year Precipitation | Total precipitation this year | `rain_days` |
+| Year Days With Rain | Number of days with precipitation | |
+| Year Wettest Day | Precipitation on the wettest day | `date` |
+| Year Solar Energy | Solar energy received this year in kWh/m², from the daily average solar radiation | |
+| Year Freeze-Free Days | Longest run of days where the low stayed above 0 °C | `start`, `end` |
+
 ## Enable Debug Logging
 
 If logs are needed for debugging or reporting an issue, use the following configuration.yaml:
