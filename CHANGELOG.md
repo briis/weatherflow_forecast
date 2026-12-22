@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. Format loosely
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 
+## [1.2.0] - Unreleased
+
+### Changes
+
+- Added year-to-date statistics sensors, calculated from WeatherFlow's daily station statistics (the data behind the Tempest app's "Year in Review"): number of observations, highest and lowest temperature, biggest daily temperature swing, total precipitation, days with rain, wettest day, solar energy (kWh/m²) and the longest freeze-free period. Dates are available as attributes. The statistics are fetched once an hour, and a failure there is only logged, so the other sensors keep working. The sensors are created when sensors are enabled.
+- Bumped `pyweatherflow-forecast` to 1.3.0.
+
 ## [1.1.3] - 2026-12-14
 
 ### Changes
